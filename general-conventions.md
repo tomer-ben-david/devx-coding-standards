@@ -106,7 +106,7 @@ Check explicitly for:
 - duplicated state or logic that creates a second source of truth
 - mirrored fields or lifecycle state without a proven current reader
 - guards added late in a transaction or repeated across callers instead of enforced by the structural owner
-- extra decisions, transformations or restrictions beyond a change or helper's stated responsibility (branches, recomputation, validation, filtering, truncation, narrower types) — require a concrete contract or safety need at that boundary; otherwise pass existing facts through unchanged and reuse canonical policies. Verify that any necessary restriction preserves the information needed for the intended outcome; remove an unnecessary restriction rather than add compensating logic.
+- extra decisions, transformations or restrictions beyond a change or helper's stated responsibility (branches, recomputation, validation, filtering, truncation, narrower types) — require an established contract or a concrete, evidenced risk at that boundary, not speculative defensive logic. Otherwise pass existing facts through unchanged and reuse canonical policies. Verify that necessary restrictions preserve the information needed for the intended outcome; remove unnecessary restrictions rather than add compensating logic.
 - changes to shared owners made only to satisfy one feature or test
 - formatting churn, generated-file drift, or unrelated refactors hiding the semantic diff
 - synonym or cosmetic churn (comment rewrites, job/step renames, string renames, pure identifier renames) that does not change behavior — revert to the base wording; it only hurts PR reviewability
