@@ -106,6 +106,7 @@ Check explicitly for:
 - duplicated state or logic that creates a second source of truth
 - mirrored fields or lifecycle state without a proven current reader
 - guards added late in a transaction or repeated across callers instead of enforced by the structural owner
+- restrictions or transformations beyond a change or helper's stated responsibility (validation, filtering, narrower types, special cases) — require a concrete contract or safety need at that boundary; otherwise preserve existing data and behavior and reuse canonical policies
 - changes to shared owners made only to satisfy one feature or test
 - formatting churn, generated-file drift, or unrelated refactors hiding the semantic diff
 - synonym or cosmetic churn (comment rewrites, job/step renames, string renames, pure identifier renames) that does not change behavior — revert to the base wording; it only hurts PR reviewability
